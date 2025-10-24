@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}CarShop{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="{% url 'listings:car_list' %}" class="logo">CarShop</a>
+      <a href="{% url 'listings:cart' %}" class="cart-link">سبد خرید ({{ request.session.cart|length|default:0 }})</a>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>CarShop</p>
+  </footer>
+</body>
+</html>
