@@ -1,0 +1,26 @@
+# Byte-compiled / virtual env
+__pycache__/
+*.py[cod]
+*.so
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+db.sqlite3
+/media/
+staticfiles/
+*.sqlite3
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# mac
+.DS_Store
