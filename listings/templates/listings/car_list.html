@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Cars</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Available Cars</h1>
+    </header>
+
+    <div class="car-list">
+        {% for car in cars %}
+        <div class="car-card">
+            <img src="{{ car.image.url }}" alt="{{ car.model }}">
+            <div class="car-card-content">
+                <h2>{{ car.make }} {{ car.model }}</h2>
+                <p>${{ car.price }}</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        {% empty %}
+        <p>No cars available.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
