@@ -1,8 +1,9 @@
 from django.views.generic import ListView, DetailView, TemplateView
 from django.shortcuts import redirect, get_object_or_404,render
 from django.urls import reverse
-from .models import Car
+from .models import Car,Cart
 from django.http import HttpResponseRedirect
+from django.contrib.auth.decorators import login_required
 
 class CarListView(ListView):
     model = Car
@@ -40,3 +41,22 @@ def remove_from_cart(request, pk):
 def car_list_cards(request):
     cars = Car.objects.all()
     return render(request, 'listings/car_list_cards.html', {'cars': cars})
+
+
+
+
+
+
+
+
+@login_required
+def add_to_cart(request, car_id):
+    car = get_object_or_404(Car, id=car_id)
+    cart, created = Cart.objects.get_or_create(user=request.user)
+    cart.items.add(car)
+    return redirect('listings:cart')
+
+@login_required
+def view_cart(request):
+    cart, created = Cart.objects.get_or_create(user=request.user)
+    return render(request, 'listings/cart.html', {'cart': cart})
