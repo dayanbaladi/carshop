@@ -1,30 +1,45 @@
-{% load static %}
+{% load static humanize %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Available Cars</title>
+    <title>Cars</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <header>
-        <h1>Available Cars</h1>
+        <h1>Cars</h1>
     </header>
 
     <div class="car-list">
         {% for car in cars %}
         <div class="car-card">
-            <img src="{{ car.image.url }}" alt="{{ car.model }}">
+            <!-- اگر عکس نداریم، از placeholder استفاده می‌کنیم -->
+            <img src="{% static 'images/placeholder_car.png' %}" alt="{{ car.model }}">
             <div class="car-card-content">
                 <h2>{{ car.make }} {{ car.model }}</h2>
-                <p>${{ car.price }}</p>
-                <button>Add to Cart</button>
+                <p>Price: ${{ car.price|floatformat:2|intcomma }}</p>
+                <button class="info-btn">اطلاعات</button>
+                <div class="car-details" style="display:none;">
+                    <p>Brand: {{ car.make }}</p>
+                    <p>Model: {{ car.model }}</p>
+                    <p>Price: ${{ car.price|floatformat:2|intcomma }}</p>
+                    <p>Created: {{ car.created_at|date:"Y-m-d" }}</p>
+                </div>
             </div>
         </div>
-        {% empty %}
-        <p>No cars available.</p>
         {% endfor %}
     </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.info-btn');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const details = btn.nextElementSibling;
+                details.style.display = details.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
 </body>
 </html>
-

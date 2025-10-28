@@ -1,5 +1,5 @@
 from django.views.generic import ListView, DetailView, TemplateView
-from django.shortcuts import redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404,render
 from django.urls import reverse
 from .models import Car
 from django.http import HttpResponseRedirect
@@ -36,3 +36,7 @@ def remove_from_cart(request, pk):
     cart.pop(str(pk), None)
     request.session.modified = True
     return redirect(reverse("listings:cart"))
+
+def car_list_cards(request):
+    cars = Car.objects.all()
+    return render(request, 'listings/car_list_cards.html', {'cars': cars})

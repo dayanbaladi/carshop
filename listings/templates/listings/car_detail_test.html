@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ car.make }} {{ car.model }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ car.make }} {{ car.model }}</h1>
+<p>Price: ${{ car.price_usd }}</p>
+<p>{{ car.description }}</p>
+
+
+{% if car.main_image %}
+    <img src="{{ car.main_image.url }}" alt="{{ car.make }} {{ car.model }}">
+
+{% endif %}
+
+
+{% for img in car.images.all %}
+    <img src="{{ img.image.url }}" alt="Extra Image">
+{% endfor %}
+
+
+<form action="{% url 'listings:cart_add' car.pk %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn">افزودن به سبد</button>
+</form>
+
+{% endblock %}

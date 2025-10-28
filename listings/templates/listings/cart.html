@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}سبد خرید{% endblock %}
+{% block content %}
+<h1>سبد خرید</h1>
+{% with cart=request.session.cart %}
+  {% if cart %}
+    <table class="cart-table">
+      <thead><tr><th>محصول</th><th>قیمت</th><th>تعداد</th><th>عملیات</th></tr></thead>
+      <tbody>
+      {% for id,item in cart.items %}
+        <tr>
+          <td>{{ item.make }} {{ item.model }}</td>
+          <td>{{ item.price }}</td>
+          <td>{{ item.quantity }}</td>
+          <td><a href="{% url 'listings:cart_remove' id %}">حذف</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">این یک سبد تستی است؛ درگاه پرداخت فعال نیست.</p>
+  {% else %}
+    <p>سبد خرید خالی است.</p>
+  {% endif %}
+{% endwith %}
+{% endblock %}
