@@ -1,4 +1,6 @@
 from django.db import models
+from django.db import models
+from django.contrib.auth.models import User
 
 class Make(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -15,3 +17,17 @@ class Car(models.Model):
 
     def __str__(self):
         return f"{self.make.name} {self.model}"
+
+
+
+
+
+
+class Cart(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    items = models.ManyToManyField('Car', blank=True)  
+    def __str__(self):
+        return f"{self.user.username}'s Cart"
+
+    def total_items(self):
+        return self.items.count()
