@@ -1,4 +1,6 @@
 {% load static humanize %}
+{% extends 'listings/base.html' %}
+{% block title %}CarShop - خانه{% endblock %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -43,3 +45,28 @@
     </script>
 </body>
 </html>
+
+
+
+
+{% block content %}
+<h1 class="page-title">لیست ماشین‌ها</h1>
+
+<div class="cars-grid">
+    {% for car in cars %}
+    <div class="car-card">
+        <h3>{{ car.brand }} {{ car.model }}</h3>
+        <p>قیمت: ${{ car.price }}</p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'listings:cart_add' car.pk %}" class="btn add-cart-btn">افزودن به سبد</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn login-btn">برای افزودن به سبد ابتدا وارد شوید</a>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>ماشینی موجود نیست.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
