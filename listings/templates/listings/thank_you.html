@@ -1,0 +1,14 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <h2>پرداخت موفق! 🌟</h2>
+  <p>سبد خرید شما خالی شد.</p>
+  <a href="{% url 'listings:car_list' %}">بازگشت به صفحه اصلی</a>
+</body>
+</html>

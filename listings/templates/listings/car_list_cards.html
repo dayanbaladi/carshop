@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">🚗 Available Cars</h2>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for car in cars %}
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        {% if car.image %}
+        <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car.model }}">
+        {% else %}
+        <img src="{% static 'images/no-image.png' %}" class="card-img-top" alt="No image">
+        {% endif %}
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ car.brand }} {{ car.model }}</h5>
+          <p class="card-text">${{ car.price }}</p>
+          <a href="{% url 'listings:add_to_cart' car.pk %}" class="btn btn-primary">Add to Cart</a>
+
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

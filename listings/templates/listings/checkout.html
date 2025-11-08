@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<main class="container my-5">
+  <div class="checkout-card bg-white shadow-lg rounded-4 p-4 p-md-5 mx-auto" style="max-width: 800px;">
+
+    <!-- 🧾 عنوان -->
+    <h2 class="text-center fw-bold text-primary-emphasis mb-4">💳 تأیید و پرداخت</h2>
+
+    {% if cart %}
+    <div class="mb-4">
+      <h5 class="fw-bold text-secondary mb-3">🛍️ خلاصه‌ی سفارش شما:</h5>
+
+      <ul class="list-group list-group-flush rounded-4 shadow-sm">
+        {% for item in cart %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <span class="fw-semibold">{{ item.car.brand }} {{ item.car.model }}</span>
+            <small class="text-muted d-block">تعداد: {{ item.quantity }}</small>
+          </div>
+          <span class="fw-bold text-success">${{ item.car.price }}</span>
+        </li>
+        {% endfor %}
+        <li class="list-group-item d-flex justify-content-between fw-bold">
+          <span>💰 جمع کل:</span>
+          <span class="text-dark">${{ total_price }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 📦 فرم پرداخت -->
+    <div class="checkout-form mt-5">
+      <h5 class="fw-bold text-secondary mb-3">📋 اطلاعات پرداخت</h5>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="name" class="form-label">نام کامل</label>
+          <input type="text" id="name" name="name" class="form-control rounded-pill" placeholder="مثلاً مهرشاد رضایی" required>
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">آدرس</label>
+          <input type="text" id="address" name="address" class="form-control rounded-pill" placeholder="آدرس تحویل خودرو" required>
+        </div>
+        <div class="mb-3">
+          <label for="card_number" class="form-label">شماره کارت</label>
+          <input type="text" id="card_number" name="card_number" class="form-control rounded-pill" maxlength="16" placeholder="16 رقم کارت بانکی" required>
+        </div>
+        <div class="d-flex justify-content-between mb-4">
+          <div class="me-2 flex-fill">
+            <label for="expiry" class="form-label">تاریخ انقضا</label>
+            <input type="text" id="expiry" name="expiry" class="form-control rounded-pill" placeholder="MM/YY" required>
+          </div>
+          <div class="flex-fill">
+            <label for="cvv" class="form-label">CVV</label>
+            <input type="text" id="cvv" name="cvv" class="form-control rounded-pill" maxlength="3" required>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success px-5 py-2 shadow-sm rounded-pill">
+            ✅ تأیید و پرداخت
+          </button>
+          <a href="{% url 'listings:cart' %}" class="btn btn-outline-secondary px-4 py-2 rounded-pill ms-2">
+            ← بازگشت به سبد
+          </a>
+        </div>
+      </form>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+      <p class="text-muted fs-5 mb-4">سبد خرید شما خالی است.</p>
+      <a href="{% url 'listings:car_list' %}" class="btn btn-outline-primary rounded-pill px-4 py-2">
+        ← بازگشت به لیست خودروها
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</main>
+
+{% endblock %}

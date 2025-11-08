@@ -49,3 +49,50 @@ a {
     color: #009ffd;
     text-decoration: none;
 }
+
+
+
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9fc;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background: linear-gradient(90deg, #2a2a72, #009ffd);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar .menu a:hover {
+    text-decoration: underline;
+}
+
+.username {
+    margin-left: 10px;
+    font-style: italic;
+    color: #ffde59;
+}
+
+/* ===== Content Area ===== */
+.content {
+    padding: 30px;
+}

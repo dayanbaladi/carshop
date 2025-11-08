@@ -1,22 +1,70 @@
-
-{% extends 'listings/base.html' %}
-{% block title %}سبد خرید{% endblock %}
-
+{% extends 'base.html' %}
+{% load static %}
 {% block content %}
-<h1 class="page-title">سبد خرید شما</h1>
 
-{% if cart.items.all %}
-<div class="cart-grid">
-    {% for car in cart.items.all %}
-    <div class="cart-card">
-        <h3>{{ car.brand }} {{ car.model }}</h3>
-        <p>قیمت: ${{ car.price }}</p>
-        <a href="{% url 'listings:cart_remove' car.pk %}" class="btn remove-cart-btn">حذف از سبد</a>
+<main class="container my-5">
+  <div class="cart-card bg-white shadow-lg rounded-4 p-4 p-md-5 mx-auto" style="max-width: 1000px;">
+
+    <!-- 🛒 عنوان -->
+    <h2 class="text-center fw-bold text-primary-emphasis mb-4">🛍️ سبد خرید شما</h2>
+
+    {% if cart %}
+    <!-- جدول کالاها -->
+    <div class="table-responsive">
+      <table class="table align-middle text-center table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>🚗 مدل</th>
+            <th>🏷️ برند</th>
+            <th>💰 قیمت واحد</th>
+            <th>🔢 تعداد</th>
+            <th>💵 مجموع</th>
+            <th>❌ حذف</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart %}
+          <tr class="border-bottom">
+            <td class="fw-semibold">{{ item.car.model }}</td>
+            <td>{{ item.car.brand }}</td>
+            <td class="text-success fw-bold">${{ item.car.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td class="text-primary fw-semibold">
+              ${{ item.car.price|floatformat:2|add:item.quantity|floatformat:2 }}
+            </td>
+            <td>
+              <a href="{% url 'listings:remove_from_cart' item.car.pk %}" 
+                 class="btn btn-outline-danger btn-sm rounded-pill shadow-sm">
+                حذف
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-    {% endfor %}
-</div>
-<p class="cart-total">تعداد کل: {{ cart.total_items }}</p>
-{% else %}
-<p>سبد خرید شما خالی است.</p>
-{% endif %}
+
+    <!-- جمع کل و دکمه -->
+    <div class="text-end mt-4">
+      <h4 class="fw-bold text-success mb-3">
+        💵 جمع کل: <span class="text-dark">${{ total_price }}</span>
+      </h4>
+      <a href="{% url 'listings:checkout' %}" 
+         class="btn btn-success px-5 py-2 shadow-sm rounded-pill">
+        ✅ ادامه به پرداخت
+      </a>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+      <p class="text-muted fs-5 mb-4">سبد خرید شما خالی است.</p>
+      <a href="{% url 'listings:car_list' %}" class="btn btn-outline-primary rounded-pill px-4 py-2">
+        ← بازگشت به لیست خودروها
+      </a>
+    </div>
+    {% endif %}
+
+  </div>
+</main>
+
 {% endblock %}

@@ -1,29 +1,13 @@
-
 from django.contrib import admin
-from .models import Car, Make
-
-
-@admin.register(Make)
-class MakeAdmin(admin.ModelAdmin):
-    list_display = ('name',)
-    search_fields = ('name',)
-
-
+from .models import Car
 
 @admin.register(Car)
 class CarAdmin(admin.ModelAdmin):
-    list_display = ('make', 'model', 'price_usd')
-    search_fields = ('model',)
-    list_filter = ('make',)
+    list_display = ('make', 'model', 'price', 'info', 'photo_preview')
 
-    
-    def price_usd(self, obj):
-        return f"${obj.price:,.2f}"  # مثال: $12,345.67
-    price_usd.short_description = 'Price'
-
-    
-    fieldsets = (
-        (None, {
-            'fields': ('make', 'model', 'price')
-        }),
-    )
+    def photo_preview(self, obj):
+        if obj.photo:
+            return f'<img src="{obj.photo.url}" width="100" height="60" style="object-fit:cover;" />'
+        return "No image"
+    photo_preview.allow_tags = True
+    photo_preview.short_description = 'Photo'
